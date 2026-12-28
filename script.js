@@ -1,86 +1,241 @@
 (function () {
-  // The Figma frame is a 1440px desktop layout: scale it down on narrower viewports.
-  function fit() {
-    var s = Math.min(1, window.innerWidth / 1440);
-    document.documentElement.style.zoom = s < 1 ? s : '';
-  }
-  fit();
-  window.addEventListener('resize', fit);
+  'use strict';
 
-  // Nav: bold the active link (Home is bold in the design)
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
-  links.forEach(function (a) {
-    a.addEventListener('click', function () {
-      links.forEach(function (l) { l.classList.toggle('is-active', l === a); });
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- Footer year ---------- */
+  var year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = $('.menu-toggle');
+  var nav = $('#site-nav');
+
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
     });
-  });
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var i = sections.indexOf(e.target);
-        if (i > -1) links.forEach(function (l, j) { l.classList.toggle('is-active', i === j); });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    sections.forEach(function (s) { if (s) io.observe(s); });
+    // Close after choosing a link, on Escape, or when the layout goes back to desktop.
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', function (mq) {
+      if (mq.matches) setMenu(false);
+    });
   }
 
-  // Track the pointer across the page; periodically blink and shift the brow expression.
-  var eyeScene = document.querySelector('.eye-box');
-  var pupils = Array.prototype.slice.call(document.querySelectorAll('.eye-pupil'));
-  if (eyeScene && pupils.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
+  /* ---------- Active nav link while scrolling ---------- */
+  var links = $$('.site-nav__list a');
+  var sections = links.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  var reveals = $$('.reveal');
+  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+    // Stagger siblings slightly so grids ripple in.
+    reveals.forEach(function (el) {
+      var siblings = $$('.reveal', el.parentElement);
+      el.style.transitionDelay = Math.min(siblings.indexOf(el), 4) * 70 + 'ms';
+    });
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('is-visible');
+        revealer.unobserve(el);
+        // Hand transitions back to the element's own hover styles once it has arrived.
+        setTimeout(function () {
+          el.classList.remove('reveal', 'is-visible');
+          el.style.transitionDelay = '';
+        }, 900);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    reveals.forEach(function (el) { revealer.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.remove('reveal'); });
+  }
+
+  /* ---------- Eyes that follow the pointer ---------- */
+  var eyeBox = $('.eye-box');
+  var pupils = $$('.eye-pupil');
+
+  if (eyeBox && pupils.length && !reduceMotion.matches) {
+    var eyesVisible = false;
+    var frame = null;
+    var pointer = { x: 0, y: 0 };
+
+    function lookAt() {
+      frame = null;
       pupils.forEach(function (pupil) {
-        var rect = pupil.getBoundingClientRect();
-        var dx = (e.clientX - (rect.left + rect.width / 2)) / 95;
-        var dy = (e.clientY - (rect.top + rect.height / 2)) / 95;
+        var r = pupil.getBoundingClientRect();
+        var dx = (pointer.x - (r.left + r.width / 2)) / 95;
+        var dy = (pointer.y - (r.top + r.height / 2)) / 95;
         var x = Math.max(-1, Math.min(1, dx)) * 25;
         var y = Math.max(-1, Math.min(1, dy)) * 21;
         pupil.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
       });
-    });
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || !eyesVisible) return;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      if (!frame) frame = requestAnimationFrame(lookAt);
+    }, { passive: true });
+
     window.addEventListener('blur', function () {
-      pupils.forEach(function (pupil) { pupil.style.transform = 'translate(0, 0)'; });
+      pupils.forEach(function (p) { p.style.transform = ''; });
     });
+
+    // Blink and change expression only while the eyes are on screen.
     var expressions = ['is-curious', 'is-surprised', ''];
-    var expressionIndex = 0;
-    window.setInterval(function () {
-      eyeScene.classList.remove('is-curious', 'is-surprised');
-      if (expressions[expressionIndex]) eyeScene.classList.add(expressions[expressionIndex]);
-      expressionIndex = (expressionIndex + 1) % expressions.length;
-    }, 2200);
-    (function blink() {
-      window.setTimeout(function () {
-        eyeScene.classList.add('is-blinking');
-        window.setTimeout(function () {
-          eyeScene.classList.remove('is-blinking');
-          blink();
+    var exprIndex = 0;
+    var exprTimer = null;
+    var blinkTimer = null;
+
+    function blink() {
+      blinkTimer = setTimeout(function () {
+        eyeBox.classList.add('is-blinking');
+        setTimeout(function () {
+          eyeBox.classList.remove('is-blinking');
+          if (eyesVisible) blink();
         }, 150);
       }, 1800 + Math.random() * 1800);
-    })();
+    }
+
+    function start() {
+      if (exprTimer) return;
+      exprTimer = setInterval(function () {
+        eyeBox.classList.remove('is-curious', 'is-surprised');
+        if (expressions[exprIndex]) eyeBox.classList.add(expressions[exprIndex]);
+        exprIndex = (exprIndex + 1) % expressions.length;
+      }, 2200);
+      blink();
+    }
+
+    function stop() {
+      clearInterval(exprTimer);
+      clearTimeout(blinkTimer);
+      exprTimer = null;
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        eyesVisible = entries[0].isIntersecting;
+        if (eyesVisible) start(); else stop();
+      }).observe(eyeBox);
+    } else {
+      eyesVisible = true;
+      start();
+    }
   }
 
-  // Contact form: client-side validation + sent state (no backend in the design)
-  var form = document.getElementById('contact-form');
-  var btn = form.querySelector('.form__submit');
+  /* ---------- Contact form ---------- */
+  var form = $('#contact-form');
+  if (!form) return;
+
+  var submit = $('.form__submit', form);
+  var status = $('.form__status', form);
+  var submitLabel = submit.innerHTML;
+
+  var rules = {
+    'f-email': function (v) { return /^\S+@\S+\.\S+$/.test(v); },
+    'f-msg': function (v) { return v.length > 0; }
+  };
+
+  function validate() {
+    var firstInvalid = null;
+    Object.keys(rules).forEach(function (id) {
+      var input = document.getElementById(id);
+      var ok = rules[id](input.value.trim());
+      input.closest('.field').classList.toggle('is-invalid', !ok);
+      input.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !firstInvalid) firstInvalid = input;
+    });
+    if (firstInvalid) firstInvalid.focus();
+    return !firstInvalid;
+  }
+
+  function setStatus(text, isError) {
+    status.textContent = text;
+    status.classList.toggle('is-error', !!isError);
+  }
+
+  form.addEventListener('input', function (e) {
+    var field = e.target.closest('.field');
+    if (field && field.classList.contains('is-invalid')) {
+      field.classList.remove('is-invalid');
+      e.target.removeAttribute('aria-invalid');
+    }
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var ok = true;
-    ['f-email', 'f-msg'].forEach(function (id) {
-      var el = document.getElementById(id);
-      var valid = el.value.trim() !== '' && (id !== 'f-email' || /^\S+@\S+\.\S+$/.test(el.value));
-      el.parentElement.classList.toggle('is-invalid', !valid);
-      if (!valid) ok = false;
-    });
-    if (!ok) return;
-    btn.textContent = 'Message Sent';
-    btn.disabled = true;
-    setTimeout(function () { form.reset(); btn.textContent = 'Send Message'; btn.disabled = false; }, 2500);
-  });
-  form.addEventListener('input', function (e) {
-    var f = e.target.closest('.field');
-    if (f) f.classList.remove('is-invalid');
+    if (!validate()) {
+      setStatus('Please fix the highlighted fields.', true);
+      return;
+    }
+
+    var data = new FormData(form);
+    var topic = data.get('topic');
+    var name = (data.get('name') || '').trim();
+    var email = data.get('email').trim();
+    var message = data.get('message').trim();
+    var endpoint = form.dataset.endpoint;
+
+    // Option A: a form service (e.g. Formspree) when data-endpoint is set.
+    if (endpoint) {
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: data
+      }).then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        setStatus('Thanks! Your message is on its way — I’ll get back to you soon.');
+      }).catch(function () {
+        setStatus('Something went wrong. Please email me directly at ' + form.dataset.email + '.', true);
+      }).then(function () {
+        submit.disabled = false;
+        submit.innerHTML = submitLabel;
+      });
+      return;
+    }
+
+    // Option B (default): open the visitor's email app with everything filled in.
+    var subject = '[' + topic + '] ' + (name ? 'from ' + name : 'via karsa.space');
+    var body = message + '\n\n— ' + (name || 'Someone') + ' (' + email + ')';
+    window.location.href = 'mailto:' + form.dataset.email +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+    setStatus('Your email app should open with the message ready to send. If nothing happens, write to ' + form.dataset.email + '.');
   });
 })();

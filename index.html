@@ -3,222 +3,373 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio — Fullstack Developer</title>
+  <title>Daffa Rafi Aryaputra — Fullstack Developer & AI Engineer</title>
+  <meta name="description" content="Portfolio of Daffa Rafi Aryaputra (Raden), a fullstack developer from Indonesia who builds web products end to end and works on applied AI and NLP.">
+  <meta name="theme-color" content="#ffcc00">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daffa Rafi Aryaputra — Fullstack Developer & AI Engineer">
+  <meta property="og:description" content="I turn ideas into scalable systems — from interface to infrastructure.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Poppins:wght@300;400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- NAVBAR -->
-  <header class="nav">
-    <div class="wrap nav__row">
-      <nav class="nav__links" aria-label="Main">
-        <a href="#home" class="is-active">Home</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Use Cases</a>
-        <a href="#experience">Pricing</a>
-        <a href="#contact">Blog</a>
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="wrap site-header__row">
+      <a class="brand" href="#top" aria-label="karsa — back to top">
+        <span class="brand__mark" aria-hidden="true">k</span>
+        <span class="brand__name">karsa<span class="brand__dot">.</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span class="menu-toggle__label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+        </ul>
+        <a class="btn btn--sm btn--green site-nav__cta" href="#contact">Let’s talk</a>
       </nav>
-      <a class="nav__login" href="#contact">LOGIN</a>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="wrap hero__row">
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero backdrop backdrop--yellow" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
         <div class="hero__content">
-          <h1 class="hero__title">
-            <span class="hero__line">I Turn Ideas into</span>
-            <span class="hero__line">Scalable <span class="hero__hl">System.</span></span>
+          <p class="status-pill"><span class="status-pill__dot" aria-hidden="true"></span>Open to full-time roles</p>
+          <p class="hero__kicker">Daffa Rafi Aryaputra · Fullstack Developer</p>
+          <h1 class="hero__title" id="hero-title">
+            I turn ideas into scalable <span class="hero__hl">systems.</span>
           </h1>
-          <p class="hero__desc">It’s always simple, build with flawlessly from end to end.</p>
-          <a class="btn btn--cta" href="#contact">Get In Touch</a>
+          <p class="hero__desc">It’s always simple on the surface — built carefully from end to end, from the interface down to the infrastructure, with a soft spot for AI and data.</p>
+          <div class="hero__actions">
+            <a class="btn btn--lg btn--green" href="#work">See my work <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+            <a class="btn btn--lg btn--white" href="#contact">Get in touch</a>
+          </div>
         </div>
-        <img class="hero__art" src="assets/hero-art.svg" width="424" height="497" alt="Portrait on a purple panel with an orange tab and a green ring">
+
+        <figure class="hero__art">
+          <img src="assets/hero-art.svg" width="540" height="532" alt="Portrait of Daffa on a purple panel with an orange tab and a green ring">
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <dl class="facts">
+          <div class="facts__item"><dt>1+ year</dt><dd>hands-on industry work</dd></div>
+          <div class="facts__item"><dt>B.Sc.</dt><dd>Informatics, Universitas Sebelas Maret</dd></div>
+          <div class="facts__item"><dt>Full stack</dt><dd>plus applied AI &amp; NLP</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="strip strip--open" id="services">
-      <div class="wrap strip__text">
-      <p class="eyebrow">It must be not coincident we met here</p>
-        <h2 class="title">What can I do for you</h2>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Frontend</span><i class="spark"></i><span>Backend</span><i class="spark"></i><span>AI / ML</span><i class="spark"></i><span>DevOps</span><i class="spark"></i><span>Data</span><i class="spark"></i>
+        <span>Frontend</span><i class="spark"></i><span>Backend</span><i class="spark"></i><span>AI / ML</span><i class="spark"></i><span>DevOps</span><i class="spark"></i><span>Data</span><i class="spark"></i>
       </div>
-    </section>
-    <div class="trio" aria-label="Services">
-      <article class="trio__cell">
-        <span class="service-icon service-icon--purple" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
-        <h3 class="service-title">Frontend Developer</h3>
-        <p class="service-desc">I build responsive, accessible interfaces that turn ideas into smooth, engaging web experiences with modern frontend tools.</p>
-      </article>
-      <article class="trio__cell">
-        <span class="service-icon service-icon--yellow" aria-hidden="true"><i class="bi bi-server"></i></span>
-        <h3 class="service-title">Backend Developer</h3>
-        <p class="service-desc">I create reliable APIs and backend systems, connecting data, business logic, and services to keep applications running smoothly.</p>
-      </article>
-      <article class="trio__cell">
-        <span class="service-icon service-icon--green" aria-hidden="true"><i class="bi bi-cloud-arrow-up"></i></span>
-        <h3 class="service-title">DevOps</h3>
-        <p class="service-desc">I streamline delivery with automated builds, deployments, and cloud infrastructure so products ship reliably and scale with confidence.</p>
-      </article>
     </div>
 
-    <!-- ABOUT -->
-    <section class="about" id="about">
-      <div class="wrap about__layout">
-        <div class="about__art">
-          <div class="eye-box" aria-label="Illustration of eyes that follow your cursor">
-            <svg class="eye-art" viewBox="0 0 400 220" role="img" aria-labelledby="eyes-title">
-              <title id="eyes-title">Eyes following the cursor</title>
-              <ellipse cx="130" cy="105" rx="67" ry="82" fill="#fff" stroke="#191a23" stroke-width="5"/>
-              <ellipse cx="270" cy="105" rx="67" ry="82" fill="#fff" stroke="#191a23" stroke-width="5"/>
-              <path class="eye-brow eye-brow--left" d="M72 25q58-37 116 0" fill="none" stroke="#191a23" stroke-width="8" stroke-linecap="round"/>
-              <path class="eye-brow eye-brow--right" d="M212 25q58-37 116 0" fill="none" stroke="#191a23" stroke-width="8" stroke-linecap="round"/>
-              <g class="eye-pupil"><circle cx="130" cy="110" r="30" fill="#191a23"/></g>
-              <g class="eye-pupil"><circle cx="270" cy="110" r="30" fill="#191a23"/></g>
-              <ellipse class="eye-lid eye-lid--left" cx="130" cy="105" rx="67" ry="82" fill="#f3f3f3" stroke="#191a23" stroke-width="5"/>
-              <ellipse class="eye-lid eye-lid--right" cx="270" cy="105" rx="67" ry="82" fill="#f3f3f3" stroke="#191a23" stroke-width="5"/>
-            </svg>
-          </div>
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">It must not be a coincidence we met here</p>
+          <h2 class="title" id="services-title">What I can do for you</h2>
+        </header>
+
+        <div class="services">
+          <article class="card service reveal">
+            <span class="service__num" aria-hidden="true">01</span>
+            <span class="icon-badge icon-badge--purple" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
+            <h3 class="service__title">Frontend</h3>
+            <p class="service__desc">Responsive, accessible interfaces that turn ideas into smooth, engaging web experiences.</p>
+            <p class="service__tools">React · Next.js · Tailwind</p>
+          </article>
+          <article class="card service reveal">
+            <span class="service__num" aria-hidden="true">02</span>
+            <span class="icon-badge icon-badge--yellow" aria-hidden="true"><i class="bi bi-server"></i></span>
+            <h3 class="service__title">Backend</h3>
+            <p class="service__desc">Reliable APIs and services that connect data and business logic and keep apps running.</p>
+            <p class="service__tools">Go · Laravel · Express</p>
+          </article>
+          <article class="card service reveal">
+            <span class="service__num" aria-hidden="true">03</span>
+            <span class="icon-badge icon-badge--mint" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+            <h3 class="service__title">AI / ML</h3>
+            <p class="service__desc">Applied NLP and model work — fine-tuning, evaluation and explainability you can trust.</p>
+            <p class="service__tools">Python · IndoBERT · SHAP</p>
+          </article>
+          <article class="card service reveal">
+            <span class="service__num" aria-hidden="true">04</span>
+            <span class="icon-badge icon-badge--green" aria-hidden="true"><i class="bi bi-cloud-arrow-up"></i></span>
+            <h3 class="service__title">DevOps</h3>
+            <p class="service__desc">Automated builds, deployments and self-hosted infrastructure so products ship with confidence.</p>
+            <p class="service__tools">Linux · Cloudflare · Vercel</p>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section--paper about" id="about" aria-labelledby="about-title">
+      <div class="wrap about__grid">
+        <div class="eye-box" aria-hidden="true">
+          <svg class="eye-art" viewBox="0 0 400 220" focusable="false">
+            <ellipse cx="130" cy="105" rx="67" ry="82" fill="#fff" stroke="#191a23" stroke-width="5"/>
+            <ellipse cx="270" cy="105" rx="67" ry="82" fill="#fff" stroke="#191a23" stroke-width="5"/>
+            <path class="eye-brow eye-brow--left" d="M72 25q58-37 116 0" fill="none" stroke="#191a23" stroke-width="8" stroke-linecap="round"/>
+            <path class="eye-brow eye-brow--right" d="M212 25q58-37 116 0" fill="none" stroke="#191a23" stroke-width="8" stroke-linecap="round"/>
+            <g class="eye-pupil"><circle cx="130" cy="110" r="30" fill="#191a23"/></g>
+            <g class="eye-pupil"><circle cx="270" cy="110" r="30" fill="#191a23"/></g>
+            <ellipse class="eye-lid" cx="130" cy="105" rx="67" ry="82" fill="#ffcc00" stroke="#191a23" stroke-width="5"/>
+            <ellipse class="eye-lid" cx="270" cy="105" rx="67" ry="82" fill="#ffcc00" stroke="#191a23" stroke-width="5"/>
+          </svg>
+          <p class="eye-box__caption">psst — they follow you</p>
+        </div>
+
         <div class="about__content">
-          <p class="eyebrow">know me better</p>
-          <h2 class="title">About <span class="about__highlight">Me</span></h2>
-          <p class="about__lead">I’m a full stack developer who turns business needs into thoughtful, dependable digital products.</p>
-          <p class="about__body">I enjoy working across the stack—from shaping clear, responsive interfaces to building the APIs and delivery workflows behind them. I care about the details, keep learning, and like solving problems with a practical mindset.</p>
-          <div class="about__timeline" aria-label="Development journey by year">
-            <article class="about-milestone"><span class="about-milestone__year">2024</span><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur eos fuga assumenda inventore, architecto dolores repellendus deserunt rem sit, dolor quod exercitationem accusantium ipsa dolorum eaque sapiente quam voluptatibus corrupti!</p></article>
-            <article class="about-milestone"><span class="about-milestone__year">2023</span><p>Connecting application features with reliable data, services, and business logic.</p></article>
-            <article class="about-milestone"><span class="about-milestone__year">2022</span><p>Creating responsive interfaces with a focus on usability and clear visual hierarchy.</p></article>
-            <article class="about-milestone"><span class="about-milestone__year">2021</span><p>Learning the fundamentals and building a lasting curiosity for how the web works.</p></article>
-          </div>
-          <a class="btn about__blog" href="blog.html">Read my blog <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <header class="section-head section-head--left">
+            <p class="eyebrow">Know me better</p>
+            <h2 class="title" id="about-title">About <span class="marker">me</span></h2>
+          </header>
+          <p class="lead">I’m a fullstack developer who turns business needs into thoughtful, dependable digital products.</p>
+          <p class="muted">I enjoy working across the stack — shaping clear, responsive interfaces and building the APIs and delivery workflows behind them. Lately I’ve been going deep on applied NLP. I care about the details, keep learning, and like solving problems with a practical mindset.</p>
+
+          <ol class="timeline" aria-label="Journey by year">
+            <li class="timeline__item"><span class="timeline__year">2026</span><p>Graduated in Informatics from Universitas Sebelas Maret — thesis on semi-supervised IndoBERT for public-policy sentiment.</p></li>
+            <li class="timeline__item"><span class="timeline__year">2026</span><p>Built a village information portal for Dawung Sambirejo.</p></li>
+            <li class="timeline__item"><span class="timeline__year">2025</span><p>Fullstack developer at Digidreams Space, shipping an internal point-of-sale system.</p></li>
+            <li class="timeline__item"><span class="timeline__year">2024</span><p>Built a ticketing management system with Laravel and fell for backend work.</p></li>
+          </ol>
+
+          <a class="btn btn--white" href="https://github.com/daff0ra" target="_blank" rel="noopener">See my GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
 
-    <!-- FEATURED PROJECT -->
-    <section class="strip strip--center" id="projects">
-      <div class="wrap"><h2 class="title">Featured Project</h2></div>
-    </section>
-    <section class="block">
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
       <div class="wrap">
-        <div class="frame">
-          <div class="prow">
-            <div class="slot" aria-hidden="true"></div>
-            <article class="cardbody">
-              <div class="tags"><span class="tag tag--green">Tasking Management</span><span class="tag tag--mint">Website</span></div>
-              <h3 class="card-title">Web Pos DigiDreams</h3>
-              <p class="body">A management system for digilization such a cafe and restaurants task. Handle all the transaction, stock, daily income and analysis report</p>
-              <a class="btn" href="#">View the Work !</a>
-            </article>
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2 class="title" id="work-title">Featured projects</h2>
           </div>
-          <div class="prow">
-            <article class="cardbody">
-              <div class="tags"><span class="tag tag--green">Tasking Management</span><span class="tag tag--mint">Website</span></div>
-              <h3 class="card-title">Web Pos DigiDreams</h3>
-              <p class="body">A management system for digilization such a cafe and restaurants task. Handle all the transaction, stock, daily income and analysis report</p>
-              <a class="btn" href="#">View the Work !</a>
-            </article>
-            <div class="slot" aria-hidden="true"></div>
-          </div>
-          <div class="prow">
-            <div class="slot" aria-hidden="true"></div>
-            <article class="cardbody">
-              <div class="tags"><span class="tag tag--green">Tasking Management</span><span class="tag tag--mint">Website</span></div>
-              <h3 class="card-title">Web Pos DigiDreams</h3>
-              <p class="body">A management system for digilization such a cafe and restaurants task. Handle all the transaction, stock, daily income and analysis report</p>
-              <a class="btn" href="#">View the Work !</a>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+          <p class="section-head__aside">A mix of product, research and infrastructure work. Screenshots and write-ups are on the way.</p>
+        </header>
 
-    <!-- WORK EXPERIENCE -->
-    <section class="strip strip--center" id="experience">
-      <div class="wrap"><h2 class="title">Work Experience</h2></div>
-    </section>
-    <section class="block block--stack">
-      <div class="wrap">
-        <article class="frame wcard">
-          <div class="slot" aria-hidden="true"></div>
-          <div class="cardbody">
-            <h3 class="card-title">Web Pos DigiDreams</h3>
-            <p class="body">A management system for digilization such a cafe and restaurants task. Handle all the transaction, stock, daily income and analysis report</p>
-            <div class="tags"><span class="tag tag--yellow">Typescript</span><span class="tag tag--yellow">React</span><span class="tag tag--yellow">Express</span><span class="tag tag--yellow">Node.js</span></div>
-            <a class="btn" href="#">View the Work !</a>
-          </div>
-        </article>
-        <article class="frame wcard">
-          <div class="slot" aria-hidden="true"></div>
-          <div class="cardbody">
-            <h3 class="card-title">Dawung Sambirejo Portal</h3>
-            <p class="body">Inormation portal for display the governemnt agenda, event and the other stuff. Manage all the service such a digital library, Rural Cooperative, and village staff personal public information.</p>
-            <div class="tags"><span class="tag tag--yellow">LARAVEL</span><span class="tag tag--yellow">PHP</span><span class="tag tag--yellow">Bootstrap</span></div>
-            <a class="btn" href="#">View The Work</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="strip skills-heading">
-      <div class="wrap strip__text">
-        <p class="eyebrow">Tools behind the work</p>
-        <h2 class="title">Skills I’ve learned</h2>
-      </div>
-    </section>
-    <section class="skills">
-      <div class="wrap">
-        <div class="skills__card">
-          <img class="skill" src="assets/skill-python.png" width="201" height="189" alt="Python">
-          <img class="skill" src="assets/skill-javascript.png" width="201" height="189" alt="JavaScript">
-          <img class="skill" src="assets/skill-database.png" width="200" height="189" alt="SQL / Database">
-          <img class="skill" src="assets/skill-git.png" width="200" height="189" alt="Git">
-          <img class="skill" src="assets/typescript.svg" width="201" height="189" alt="TypeScript">
-          <img class="skill" src="assets/php.svg" width="201" height="189" alt="PHP">
-          <img class="skill" src="assets/laravel.svg" width="201" height="189" alt="Laravel">
-          <img class="skill" src="assets/html.svg" width="201" height="189" alt="HTML">
-          <img class="skill" src="assets/css.svg" width="201" height="189" alt="CSS">
-          <img class="skill" src="assets/postgresql.svg" width="201" height="189" alt="PostgreSQL">
-          <img class="skill" src="assets/mongodb.svg" width="201" height="189" alt="MongoDB">
-          <img class="skill" src="assets/mysql.svg" width="201" height="189" alt="MySQL">
-          <img class="skill" src="assets/vercel.svg" width="201" height="189" alt="Vercel">
-          <img class="skill" src="assets/linux.svg" width="201" height="189" alt="Linux">
-          <img class="skill" src="assets/prisma.svg" width="201" height="189" alt="Prisma">
-        </div>
-      </div>
-    </section>
-
-    <hr class="rule">
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="contact__box">
-          <form class="form" id="contact-form" novalidate>
-            <div class="form__radios" role="radiogroup" aria-label="Topic">
-              <label class="radio"><input type="radio" name="topic" value="hi" checked><span class="radio__dot"></span><span class="radio__label">Say Hi</span></label>
-              <label class="radio"><input type="radio" name="topic" value="quote"><span class="radio__dot"></span><span class="radio__label">Get a Quote</span></label>
+        <div class="projects">
+          <!-- To add a screenshot: replace the .cover's contents with <img src="..." alt="..."> -->
+          <article class="card project project--feature reveal">
+            <div class="cover cover--purple" aria-hidden="true">
+              <i class="bi bi-chat-square-quote cover__icon"></i>
+              <span class="cover__label">NLP · Research</span>
             </div>
-            <div class="form__fields">
-              <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" placeholder="Name" autocomplete="name"></div>
-              <div class="field"><label for="f-email">Email*</label><input id="f-email" name="email" type="email" placeholder="Email" autocomplete="email" required></div>
-              <div class="field"><label for="f-msg">Message*</label><textarea id="f-msg" name="message" placeholder="Message" required></textarea></div>
+            <div class="project__body">
+              <ul class="tags" aria-label="Topics"><li class="tag tag--green">Thesis</li><li class="tag tag--mint">NLP</li><li class="tag">2026</li></ul>
+              <h3 class="project__title">Semi-supervised IndoBERT for MBG policy sentiment</h3>
+              <p class="project__desc">Fine-tuned IndoBERT with semi-supervised learning to classify public sentiment about Indonesia’s Free Nutritious Meal (MBG) policy, with SHAP and LIME to explain what the model looks at.</p>
+              <p class="project__stack">Python · IndoBERT · SHAP · LIME</p>
             </div>
-            <button class="form__submit" type="submit">Send Message</button>
+          </article>
+
+          <article class="card project reveal">
+            <div class="cover cover--mint" aria-hidden="true">
+              <i class="bi bi-kanban cover__icon"></i>
+              <span class="cover__label">Web app</span>
+            </div>
+            <div class="project__body">
+              <ul class="tags" aria-label="Topics"><li class="tag tag--yellow">Fullstack</li><li class="tag">Ongoing</li></ul>
+              <h3 class="project__title">Creative Agency Portal</h3>
+              <p class="project__desc">A shared workspace where an agency and its clients collaborate — React/Vite client with an Express and MongoDB API.</p>
+              <p class="project__stack">React · Vite · Express · MongoDB · JWT</p>
+              <a class="link-arrow" href="https://github.com/daff0ra/Creative-Agency-Portal" target="_blank" rel="noopener">View repository <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <div class="cover cover--green" aria-hidden="true">
+              <i class="bi bi-hdd-rack cover__icon"></i>
+              <span class="cover__label">Infrastructure</span>
+            </div>
+            <div class="project__body">
+              <ul class="tags" aria-label="Topics"><li class="tag tag--mint">Home lab</li><li class="tag">Solo</li></ul>
+              <h3 class="project__title">KarsaSpace</h3>
+              <p class="project__desc">A self-hosted Debian server on a repurposed laptop, exposed safely to the internet through Cloudflare Tunnel.</p>
+              <p class="project__stack">Debian · Linux · Cloudflare Tunnel</p>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <div class="cover cover--orange" aria-hidden="true">
+              <i class="bi bi-ticket-perforated cover__icon"></i>
+              <span class="cover__label">Web app</span>
+            </div>
+            <div class="project__body">
+              <ul class="tags" aria-label="Topics"><li class="tag tag--yellow">Backend</li><li class="tag">2024</li></ul>
+              <h3 class="project__title">Ticketing Management System</h3>
+              <p class="project__desc">A Laravel web app for managing support tickets end to end.</p>
+              <p class="project__stack">Laravel · PHP · MySQL</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section--paper" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Where I’ve shipped</p>
+          <h2 class="title" id="experience-title">Work experience</h2>
+        </header>
+
+        <ol class="jobs">
+          <li class="card job reveal">
+            <div class="job__when">
+              <span class="job__dates">Sep – Dec 2025</span>
+              <span class="job__type">Internship</span>
+            </div>
+            <div class="job__body">
+              <h3 class="job__role">Fullstack Developer <span class="job__at">at Digidreams Space</span></h3>
+              <p class="job__desc">Built an internal point-of-sale system for cafés and restaurants — transactions, stock, daily income and analysis reports.</p>
+              <ul class="tags" aria-label="Stack"><li class="tag tag--yellow">TypeScript</li><li class="tag tag--yellow">React</li><li class="tag tag--yellow">Next.js</li><li class="tag tag--yellow">PostgreSQL</li><li class="tag tag--yellow">Prisma</li><li class="tag tag--yellow">MinIO</li></ul>
+            </div>
+          </li>
+          <li class="card job reveal">
+            <div class="job__when">
+              <span class="job__dates">Jan – Feb 2026</span>
+              <span class="job__type">Project</span>
+            </div>
+            <div class="job__body">
+              <h3 class="job__role">Fullstack Developer <span class="job__at">at Dawung Sambirejo</span></h3>
+              <p class="job__desc">An information portal for village agendas and events, plus services such as a digital library, the village cooperative and a staff directory.</p>
+              <ul class="tags" aria-label="Stack"><li class="tag tag--yellow">Laravel</li><li class="tag tag--yellow">PHP</li><li class="tag tag--yellow">Bootstrap</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Tools behind the work</p>
+          <h2 class="title" id="skills-title">Skills I’ve learned</h2>
+        </header>
+
+        <div class="skill-groups">
+          <section class="skill-group" aria-labelledby="sg-lang">
+            <h3 class="skill-group__title" id="sg-lang">Languages</h3>
+            <ul class="skills">
+              <li class="skill"><img src="assets/skill-python.png" width="201" height="189" alt="" loading="lazy"><span>Python</span></li>
+              <li class="skill"><img src="assets/skill-javascript.png" width="201" height="189" alt="" loading="lazy"><span>JavaScript</span></li>
+              <li class="skill"><img src="assets/typescript.svg" width="201" height="189" alt="" loading="lazy"><span>TypeScript</span></li>
+              <li class="skill"><img src="assets/php.svg" width="201" height="189" alt="" loading="lazy"><span>PHP</span></li>
+              <li class="skill"><img src="assets/html.svg" width="201" height="189" alt="" loading="lazy"><span>HTML</span></li>
+              <li class="skill"><img src="assets/css.svg" width="201" height="189" alt="" loading="lazy"><span>CSS</span></li>
+            </ul>
+          </section>
+          <section class="skill-group" aria-labelledby="sg-data">
+            <h3 class="skill-group__title" id="sg-data">Data</h3>
+            <ul class="skills">
+              <li class="skill"><img src="assets/skill-database.png" width="200" height="189" alt="" loading="lazy"><span>SQL</span></li>
+              <li class="skill"><img src="assets/postgresql.svg" width="201" height="189" alt="" loading="lazy"><span>PostgreSQL</span></li>
+              <li class="skill"><img src="assets/mysql.svg" width="201" height="189" alt="" loading="lazy"><span>MySQL</span></li>
+              <li class="skill"><img src="assets/mongodb.svg" width="201" height="189" alt="" loading="lazy"><span>MongoDB</span></li>
+              <li class="skill"><img src="assets/prisma.svg" width="201" height="189" alt="" loading="lazy"><span>Prisma</span></li>
+            </ul>
+          </section>
+          <section class="skill-group" aria-labelledby="sg-tools">
+            <h3 class="skill-group__title" id="sg-tools">Frameworks &amp; platform</h3>
+            <ul class="skills">
+              <li class="skill"><img src="assets/laravel.svg" width="201" height="189" alt="" loading="lazy"><span>Laravel</span></li>
+              <li class="skill"><img src="assets/skill-git.png" width="200" height="189" alt="" loading="lazy"><span>Git</span></li>
+              <li class="skill"><img src="assets/linux.svg" width="201" height="189" alt="" loading="lazy"><span>Linux</span></li>
+              <li class="skill"><img src="assets/vercel.svg" width="201" height="189" alt="" loading="lazy"><span>Vercel</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact backdrop backdrop--green" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact__card">
+          <div class="contact__intro">
+            <p class="eyebrow">Got an idea?</p>
+            <h2 class="title" id="contact-title">Let’s build something together.</h2>
+            <p class="muted">Tell me about a role, a project or just say hi.</p>
+            <ul class="contact__links">
+              <li><a class="link-arrow" href="mailto:daffaputra633@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> daffaputra633@gmail.com</a></li>
+              <li><a class="link-arrow" href="https://github.com/daff0ra" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> github.com/daff0ra</a></li>
+            </ul>
+            <img class="contact__art" src="assets/contact-art.svg" width="692" height="649" alt="" loading="lazy">
+          </div>
+
+          <!--
+            No backend yet: on submit the form opens the visitor's email app with the message filled in.
+            To send through a form service instead (e.g. Formspree), set data-endpoint="https://formspree.io/f/xxxx".
+          -->
+          <form class="form" id="contact-form" data-email="daffaputra633@gmail.com" data-endpoint="" novalidate>
+            <fieldset class="segmented">
+              <legend class="visually-hidden">What is this about?</legend>
+              <label><input type="radio" name="topic" value="Say hi" checked><span>Say hi</span></label>
+              <label><input type="radio" name="topic" value="Project or role"><span>Project / role</span></label>
+            </fieldset>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="f-name">Name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name">
+              </div>
+              <div class="field">
+                <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="f-email-err">
+                <p class="field__error" id="f-email-err">Please enter a valid email address.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-msg">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-msg" name="message" rows="6" placeholder="What would you like to build?" required aria-describedby="f-msg-err"></textarea>
+              <p class="field__error" id="f-msg-err">Please write a short message.</p>
+            </div>
+
+            <button class="btn btn--lg btn--yellow form__submit" type="submit">Send message <i class="bi bi-send" aria-hidden="true"></i></button>
+            <p class="form__status" role="status" aria-live="polite"></p>
           </form>
-          <img class="contact__art" src="assets/contact-art.svg" width="470" height="762" alt="">
         </div>
       </div>
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__row">
+      <p>© <span id="year">2026</span> Daffa Rafi Aryaputra · karsa.space</p>
+      <a class="site-footer__top" href="#top">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
