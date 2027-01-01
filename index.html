@@ -3,237 +3,230 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Karsa Dispatch — Daffa Rafi Aryaputra</title>
-  <meta name="description" content="Portfolio of Daffa Rafi Aryaputra (Raden), a full-stack developer from Universitas Sebelas Maret working across web engineering and machine learning.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <title>Raden — Daffa Rafi Aryaputra, full-stack developer</title>
+  <meta name="description" content="Daffa Rafi Aryaputra (Raden) builds web systems and trains models that read Indonesian. Full-stack developer, Universitas Sebelas Maret graduate, open to roles in Jakarta.">
+  <meta name="theme-color" content="#ffb300">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Kawung, the batik motif, used as the paper's only ornament -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="kawung" viewBox="0 0 40 40">
-      <ellipse cx="20" cy="9" rx="6.5" ry="9" />
-      <ellipse cx="20" cy="31" rx="6.5" ry="9" />
-      <ellipse cx="9" cy="20" rx="9" ry="6.5" />
-      <ellipse cx="31" cy="20" rx="9" ry="6.5" />
-      <circle cx="20" cy="20" r="2.2" class="kawung__core" />
-    </symbol>
-  </svg>
-
-  <a class="skip" href="#lead">Skip to the front page</a>
-
-  <header class="masthead">
-    <div class="page masthead__row">
-      <p class="ear ear--left">
-        <strong>Now</strong>
-        Open to full-time roles in Jakarta.
-        <a href="#letters">Write to me</a>
-      </p>
-
-      <div class="masthead__flag">
-        <h1 class="masthead__title"><a href="#lead">The Karsa Dispatch</a></h1>
-        <p class="masthead__motto">All the work that’s fit to ship</p>
-      </div>
-
-      <p class="ear ear--right">
-        <strong>Elsewhere</strong>
-        <a href="https://github.com/daff0ra">GitHub</a>
-        <a href="#letters">Email</a>
-      </p>
-    </div>
-
-    <div class="page dateline">
-      <span data-today>Jakarta</span>
-      <span class="dateline__edition">The portfolio of Daffa Rafi Aryaputra</span>
-    </div>
-
-    <nav class="page sections" aria-label="Sections">
-      <a href="#lead">Research</a>
-      <a href="#engineering">Engineering</a>
-      <a href="#record">Experience</a>
-      <a href="#toolbox">Toolbox</a>
-      <a href="#letters">Letters</a>
+  <header class="nav" id="top">
+    <a class="nav__logo" href="#top" aria-label="Raden, back to top">raden<span>.</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#thesis">Thesis</a>
+      <a href="#work">Work</a>
+      <a href="#path">Path</a>
     </nav>
+    <a class="chip" href="#contact"><span class="chip__dot" aria-hidden="true"></span>Open to work</a>
   </header>
 
-  <main>
-    <!-- FRONT PAGE: lead story + rail -->
-    <div class="page front">
-      <article class="lead" id="lead">
-        <p class="kicker">Thesis research</p>
-        <h2 class="lead__headline">How a Model Learns the Public’s Mood on Free Meals From Only a Few Labels</h2>
-        <p class="dek">For his undergraduate thesis, Daffa Rafi Aryaputra fine-tuned IndoBERT on a small hand-labeled sample, then let it label the rest, keeping only the guesses it was sure of.</p>
-
-        <figure class="loop" aria-labelledby="loop-caption">
-          <ol class="loop__steps">
-            <li><span class="loop__n">1</span>Label a small sample of posts by hand.</li>
-            <li class="is-repeat"><span class="loop__n">2</span>Fine-tune IndoBERT on every label so far.</li>
-            <li class="is-repeat"><span class="loop__n">3</span>Predict sentiment for the unlabeled posts.</li>
-            <li class="is-repeat"><span class="loop__n">4</span>Keep predictions above an adaptive confidence threshold as new labels.</li>
-            <li><span class="loop__n">5</span>Explain the final predictions with SHAP and LIME.</li>
-          </ol>
-          <figcaption id="loop-caption"><strong>The training loop.</strong> Steps 2 to 4 repeat, and the threshold adjusts as the model improves.</figcaption>
-        </figure>
-
-        <div class="lead__body prose">
-          <p class="has-dropcap">Indonesia’s Makan Bergizi Gratis policy, which gives students free nutritious meals, is discussed online in far more posts than anyone could label by hand. The thesis asks a practical question: how well can a model classify that conversation when it starts from a small, carefully labeled sample?</p>
-          <p>The approach is semi-supervised. IndoBERT, a BERT model pretrained on Indonesian text, is first fine-tuned on the labeled posts. It then predicts sentiment for the unlabeled ones, and only predictions that clear a confidence threshold are fed back in as training data. Because the threshold adapts from round to round, early, shaky guesses do not pollute the later ones.</p>
-          <p>Accuracy was not the only goal. Predictions are examined with SHAP and LIME, two explainability methods that show which words pushed the model toward its answer, as a check that it is reading the argument rather than the noise.</p>
-          <p class="prose__note">The full title is <cite>Semi-Supervised Approach Using IndoBERT Fine-Tuning for Sentiment Analysis of The Free Nutritious Meal (MBG) Policy</cite>, Universitas Sebelas Maret.</p>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero__text">
+        <h1 class="hero__name" id="hero-name">
+          <span class="hero__line" data-flex>Daffa Rafi</span>
+          <span class="hero__line" data-flex>Aryaputra</span>
+        </h1>
+        <p class="hero__intro">Full-stack developer. I build web systems end to end, and I train models that read Indonesian.</p>
+        <div class="hero__actions">
+          <a class="btn btn--ink" href="#work">See the work</a>
+          <a class="btn" href="#contact">Write to me</a>
         </div>
-      </article>
-
-      <aside class="rail" aria-label="About the author">
-        <figure class="portrait">
-          <img src="assets/portrait.jpg" width="600" height="750" alt="Daffa Rafi Aryaputra in his Universitas Sebelas Maret jacket">
-          <figcaption>Daffa Rafi Aryaputra, who goes by Raden.</figcaption>
-        </figure>
-
-        <section class="note">
-          <h2 class="note__head">From the editor</h2>
-          <div class="prose prose--small">
-            <p>I’m a full-stack developer who came to software by way of machine learning. I studied Informatics at Universitas Sebelas Maret and graduated in four years, concentrating on computational science and on data and knowledge engineering.</p>
-            <p>These days I build web apps with Laravel and React, work through backend systems in Go and Java, and keep a small Debian server running at home. I’m looking for a full-time role in Jakarta.</p>
-          </div>
-        </section>
-
-        <section class="inside" aria-labelledby="inside-head">
-          <h2 class="inside__head" id="inside-head">Inside</h2>
-          <ul>
-            <li><a href="#homelab">The old laptop that serves this site’s experiments</a></li>
-            <li><a href="#harness">Testing language models on real traffic, quietly</a></li>
-            <li><a href="#record">Two builds: a café point of sale and a village portal</a></li>
-          </ul>
-        </section>
-      </aside>
-    </div>
-
-    <div class="page ornament" aria-hidden="true">
-      <svg><use href="#kawung" /></svg>
-    </div>
-
-    <!-- ENGINEERING -->
-    <section class="page desk" id="engineering" aria-labelledby="engineering-head">
-      <h2 class="desk__head" id="engineering-head">Engineering</h2>
-
-      <div class="columns">
-        <article class="story" id="homelab">
-          <p class="kicker">Infrastructure</p>
-          <h3 class="story__headline">An Old ASUS Laptop Becomes a Home Server</h3>
-          <div class="prose prose--small">
-            <p>KarsaSpace is a Debian server running on an ASUS X45A laptop. Instead of opening ports on a home router, it reaches the internet through Cloudflare Tunnel, which also provides SSH access at ssh.karsa.space.</p>
-            <p>It is a solo project, and the place where his other experiments get deployed first.</p>
-          </div>
-        </article>
-
-        <article class="story" id="harness">
-          <p class="kicker">In progress</p>
-          <h3 class="story__headline">Testing Language Models on Real Traffic, Quietly</h3>
-          <div class="prose prose--small">
-            <p>A shadow-traffic harness mirrors live requests to a candidate language model without showing its answers to anyone, then scores those answers automatically.</p>
-            <p>The aim is to compare a new model against the current one on real inputs before it serves a single user.</p>
-          </div>
-        </article>
-
-        <article class="story" id="agency">
-          <p class="kicker">Web</p>
-          <h3 class="story__headline">A Portal for a Creative Agency, Built in the Open</h3>
-          <div class="prose prose--small">
-            <p>An ongoing web project, started in June 2026, with its source public on GitHub.</p>
-          </div>
-          <a class="more" href="https://github.com/daff0ra/Creative-Agency-Portal">Read the source</a>
-        </article>
       </div>
 
-      <div class="briefs">
-        <h3 class="briefs__head">Briefly</h3>
-        <ul>
-          <li><strong>Product reviews, by Naive Bayes.</strong> A sentiment classifier for product reviews using Naive Bayes. <a href="https://github.com/daff0ra/naive-bayes-product-review">Source</a></li>
-          <li><strong>Ticketing management system.</strong> A ticketing management app built with Laravel in March 2024.</li>
+      <figure class="hero__card" data-tilt>
+        <img src="assets/portrait-cutout.webp" width="620" height="740" alt="Daffa Rafi Aryaputra wearing glasses and his university jacket" fetchpriority="high">
+        <figcaption>Raden, Jakarta</figcaption>
+      </figure>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Tools I work with">
+      <div class="marquee__track">
+        <ul class="marquee__list">
+          <li>TypeScript</li><li>Laravel</li><li>Next.js</li><li>Go</li><li>PostgreSQL</li><li>IndoBERT</li><li>Java</li><li>Prisma</li><li>Cloudflare</li><li>Python</li>
         </ul>
+        <ul class="marquee__list" aria-hidden="true">
+          <li>TypeScript</li><li>Laravel</li><li>Next.js</li><li>Go</li><li>PostgreSQL</li><li>IndoBERT</li><li>Java</li><li>Prisma</li><li>Cloudflare</li><li>Python</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- THESIS -->
+    <section class="thesis" id="thesis" aria-labelledby="thesis-title">
+      <div class="thesis__head">
+        <h2 class="section-title" id="thesis-title">My thesis taught a model to label its own data.</h2>
+        <p class="thesis__lede">Indonesia’s free nutritious meal policy (MBG) is discussed in far more posts than anyone can label by hand. So I labeled a few, and let IndoBERT, behind a strict filter, do the rest.</p>
+      </div>
+
+      <div class="thesis__body">
+        <div class="viz" aria-hidden="true">
+          <div class="viz__frame">
+            <ul class="viz__legend">
+              <li><span class="dot dot--pos"></span>Positive</li>
+              <li><span class="dot dot--neg"></span>Negative</li>
+              <li><span class="dot dot--none"></span>Unlabeled</li>
+            </ul>
+            <svg class="viz__svg" viewBox="0 0 400 400"></svg>
+            <div class="viz__hud">
+              <span>Labeled <strong data-count>0</strong> of <span data-total>0</span></span>
+              <span>Threshold <strong data-thr>none</strong></span>
+            </div>
+          </div>
+          <p class="viz__note">An illustration of the method, not real results.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-step="seed">
+            <h3>Start with a few labels</h3>
+            <p>A small set of posts is labeled by hand as positive or negative. Everything else stays unlabeled.</p>
+          </li>
+          <li class="step" data-step="predict">
+            <h3>Let IndoBERT guess</h3>
+            <p>IndoBERT, fine-tuned on those labels, predicts the sentiment of every unlabeled post, along with how confident it is.</p>
+          </li>
+          <li class="step" data-step="round1">
+            <h3>Keep only the sure ones</h3>
+            <p>Predictions above a confidence threshold become new training labels. The rest wait for the next round.</p>
+          </li>
+          <li class="step" data-step="round2">
+            <h3>Retrain, and adjust the bar</h3>
+            <p>The model retrains on the bigger set and gets better, so the threshold adapts each round instead of staying fixed.</p>
+          </li>
+          <li class="step" data-step="explain">
+            <h3>Check why it decided</h3>
+            <p>SHAP and LIME show which words pushed each prediction, so I can see whether it reads the argument or just the noise.</p>
+          </li>
+        </ol>
+      </div>
+
+      <p class="thesis__title"><cite>Semi-Supervised Approach Using IndoBERT Fine-Tuning for Sentiment Analysis of The Free Nutritious Meal (MBG) Policy</cite>, Universitas Sebelas Maret.</p>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__pin">
+        <div class="work__intro">
+          <h2 class="section-title" id="work-title">Things I’ve built</h2>
+          <p>From a café’s point of sale to a server running on an old laptop.</p>
+        </div>
+
+        <div class="work__track">
+          <article class="card card--amber">
+            <p class="card__meta">Home lab, solo</p>
+            <h3 class="card__title">KarsaSpace</h3>
+            <p class="card__text">A Debian server on an old ASUS X45A laptop. It reaches the internet through Cloudflare Tunnel, so no router ports are open, and it’s where my experiments get deployed first.</p>
+            <ul class="card__tags"><li>Debian</li><li>Cloudflare Tunnel</li><li>SSH</li></ul>
+          </article>
+
+          <article class="card card--navy">
+            <p class="card__meta">In progress</p>
+            <h3 class="card__title">Shadow eval harness</h3>
+            <p class="card__text">Mirrors live requests to a candidate language model without showing its answers to anyone, then scores them automatically, so a new model can be compared before it serves a single user.</p>
+            <ul class="card__tags"><li>LLM evaluation</li><li>Shadow traffic</li></ul>
+          </article>
+
+          <article class="card card--paper">
+            <p class="card__meta">Digidreams Space, 2025</p>
+            <h3 class="card__title">Café point of sale</h3>
+            <p class="card__text">An internal POS for cafés and restaurants that handles transactions, stock, daily income and reports.</p>
+            <ul class="card__tags"><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>MinIO</li></ul>
+          </article>
+
+          <article class="card card--sky">
+            <p class="card__meta">Dawung Sambirejo, 2026</p>
+            <h3 class="card__title">Village portal</h3>
+            <p class="card__text">The village’s information portal: government agenda and events, a digital library, the rural cooperative, and public information about staff.</p>
+            <ul class="card__tags"><li>Laravel</li><li>PHP</li><li>Bootstrap</li></ul>
+          </article>
+
+          <article class="card card--paper">
+            <p class="card__meta">Since June 2026</p>
+            <h3 class="card__title">Creative Agency Portal</h3>
+            <p class="card__text">A web portal for a creative agency, built in the open.</p>
+            <a class="card__link" href="https://github.com/daff0ra/Creative-Agency-Portal">View on GitHub</a>
+          </article>
+
+          <article class="card card--pink">
+            <p class="card__meta">Machine learning</p>
+            <h3 class="card__title">Reviews by Naive Bayes</h3>
+            <p class="card__text">A sentiment classifier for product reviews using Naive Bayes.</p>
+            <a class="card__link" href="https://github.com/daff0ra/naive-bayes-product-review">View on GitHub</a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE + TOOLBOX -->
-    <div class="page split">
-      <section class="desk" id="record" aria-labelledby="record-head">
-        <h2 class="desk__head" id="record-head">Experience</h2>
-
-        <article class="entry">
-          <h3 class="entry__org">Digidreams Space</h3>
-          <p class="entry__meta">Full-stack developer, September to December 2025</p>
-          <p class="entry__text">Built an internal point-of-sale system for cafés and restaurants that handles transactions, stock, daily income and reports. TypeScript, React and Next.js, PostgreSQL through Prisma, and MinIO for file storage.</p>
-        </article>
-
-        <article class="entry">
-          <h3 class="entry__org">Dawung Sambirejo</h3>
-          <p class="entry__meta">Full-stack developer, January to February 2026</p>
-          <p class="entry__text">Built the village’s information portal: government agenda and events, a digital library, the rural cooperative, and public information about village staff. Laravel, PHP and Bootstrap.</p>
-        </article>
-
-        <article class="entry">
-          <h3 class="entry__org">Universitas Sebelas Maret</h3>
-          <p class="entry__meta">Bachelor’s degree in Informatics, four years</p>
-          <p class="entry__text">Concentrations in computational science and engineering, and in data, information and knowledge engineering. Several AI courses taught entirely in English.</p>
-        </article>
-      </section>
-
-      <section class="desk" id="toolbox" aria-labelledby="toolbox-head">
-        <h2 class="desk__head" id="toolbox-head">Toolbox</h2>
-        <table class="ledger">
-          <caption>What the work above was built with.</caption>
-          <tbody>
-            <tr><th scope="row">Languages</th><td>TypeScript, JavaScript, PHP, Python, Go, Java</td></tr>
-            <tr><th scope="row">Web</th><td>React, Next.js, Express, Laravel</td></tr>
-            <tr><th scope="row">Data</th><td>PostgreSQL, MySQL, MongoDB, Prisma</td></tr>
-            <tr><th scope="row">Machine learning</th><td>IndoBERT, semi-supervised learning, SHAP, LIME</td></tr>
-            <tr><th scope="row">Infrastructure</th><td>Linux, Git, Cloudflare Tunnel, Vercel, MinIO</td></tr>
-          </tbody>
-        </table>
-      </section>
-    </div>
-
-    <div class="page ornament" aria-hidden="true">
-      <svg><use href="#kawung" /></svg>
-    </div>
-
-    <!-- LETTERS -->
-    <section class="page letters" id="letters" aria-labelledby="letters-head">
-      <div class="letters__intro">
-        <h2 class="desk__head" id="letters-head">Letters</h2>
-        <p class="letters__lead">Hiring, collaborating, or just have a question about the work? Write in.</p>
-        <p class="letters__fine">The form opens your email app with the letter ready to send. Nothing is stored on this site.</p>
+    <!-- PATH -->
+    <section class="path" id="path" aria-labelledby="path-title">
+      <div class="path__about">
+        <h2 class="section-title" id="path-title">The path so far</h2>
+        <p>I came to software by way of machine learning, and stayed for the whole stack. I studied Informatics at Universitas Sebelas Maret and graduated in four years. Right now I’m working through backend systems in Go and Java, and looking for a full-time role in Jakarta.</p>
       </div>
 
-      <form class="form" id="letter-form" novalidate data-to="daffaputra633@gmail.com">
-        <fieldset class="form__topic">
-          <legend>About</legend>
-          <label><input type="radio" name="topic" value="A role" checked> A role</label>
-          <label><input type="radio" name="topic" value="A project"> A project</label>
-          <label><input type="radio" name="topic" value="Something else"> Something else</label>
-        </fieldset>
-        <div class="field">
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="f-msg">Your letter</label>
-          <textarea id="f-msg" name="message" rows="6" required aria-describedby="f-msg-error"></textarea>
-          <p class="field__error" id="f-msg-error" hidden>Write a few words before sending.</p>
-        </div>
-        <button class="form__send" type="submit">Open in email</button>
-      </form>
+      <ul class="path__list">
+        <li class="row">
+          <button class="row__head" type="button" aria-expanded="false" aria-controls="row-1">
+            <span class="row__when">Sep–Dec 2025</span>
+            <span class="row__what">Full-stack developer, Digidreams Space</span>
+            <span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__body" id="row-1"><div class="row__inner">
+            <p>Built an internal point-of-sale system for cafés and restaurants with TypeScript, React and Next.js, PostgreSQL through Prisma, and MinIO for file storage.</p>
+          </div></div>
+        </li>
+        <li class="row">
+          <button class="row__head" type="button" aria-expanded="false" aria-controls="row-2">
+            <span class="row__when">Jan–Feb 2026</span>
+            <span class="row__what">Full-stack developer, Dawung Sambirejo</span>
+            <span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__body" id="row-2"><div class="row__inner">
+            <p>Built the village information portal in Laravel: agenda and events, a digital library, the rural cooperative, and public staff information.</p>
+          </div></div>
+        </li>
+        <li class="row">
+          <button class="row__head" type="button" aria-expanded="false" aria-controls="row-3">
+            <span class="row__when">Four years</span>
+            <span class="row__what">Informatics, Universitas Sebelas Maret</span>
+            <span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__body" id="row-3"><div class="row__inner">
+            <p>Concentrations in computational science and engineering, and in data, information and knowledge engineering. Several AI courses were taught entirely in English. Thesis on semi-supervised sentiment analysis with IndoBERT.</p>
+          </div></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact__title" id="contact-title">
+        <span class="contact__line" data-flex>Let’s build</span>
+        <span class="contact__line" data-flex>something.</span>
+      </h2>
+      <p class="contact__text">Hiring in Jakarta, starting a project, or curious about the thesis? My inbox is open.</p>
+      <div class="contact__actions">
+        <a class="btn btn--ink btn--big" href="mailto:daffaputra633@gmail.com">Email me</a>
+        <button class="btn btn--big" type="button" data-copy="daffaputra633@gmail.com">Copy email address</button>
+        <a class="btn btn--big" href="https://github.com/daff0ra">GitHub</a>
+      </div>
+      <p class="contact__status" role="status" aria-live="polite"></p>
     </section>
   </main>
 
-  <footer class="page colophon">
-    <p>© <span data-year>2027</span> Daffa Rafi Aryaputra. Set in Newsreader and Libre Franklin.</p>
-    <a href="#lead">Back to the front page</a>
+  <footer class="footer">
+    <p>© <span data-year>2027</span> Daffa Rafi Aryaputra</p>
+    <a href="#top">Back to top</a>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/SplitText.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
