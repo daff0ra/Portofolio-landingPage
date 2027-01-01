@@ -3,222 +3,230 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio — Fullstack Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Poppins:wght@300;400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>Raden — Daffa Rafi Aryaputra, full-stack developer</title>
+  <meta name="description" content="Daffa Rafi Aryaputra (Raden) builds web systems and trains models that read Indonesian. Full-stack developer, Universitas Sebelas Maret graduate, open to roles in Jakarta.">
+  <meta name="theme-color" content="#ffb300">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- NAVBAR -->
-  <header class="nav">
-    <div class="wrap nav__row">
-      <nav class="nav__links" aria-label="Main">
-        <a href="#home" class="is-active">Home</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Use Cases</a>
-        <a href="#experience">Pricing</a>
-        <a href="#contact">Blog</a>
-      </nav>
-      <a class="nav__login" href="#contact">LOGIN</a>
-    </div>
+  <header class="nav" id="top">
+    <a class="nav__logo" href="#top" aria-label="Raden, back to top">raden<span>.</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#thesis">Thesis</a>
+      <a href="#work">Work</a>
+      <a href="#path">Path</a>
+    </nav>
+    <a class="chip" href="#contact"><span class="chip__dot" aria-hidden="true"></span>Open to work</a>
   </header>
 
-  <main>
+  <main id="main">
     <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="wrap hero__row">
-        <div class="hero__content">
-          <h1 class="hero__title">
-            <span class="hero__line">I Turn Ideas into</span>
-            <span class="hero__line">Scalable <span class="hero__hl">System.</span></span>
-          </h1>
-          <p class="hero__desc">It’s always simple, build with flawlessly from end to end.</p>
-          <a class="btn btn--cta" href="#contact">Get In Touch</a>
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero__text">
+        <h1 class="hero__name" id="hero-name">
+          <span class="hero__line" data-flex>Daffa Rafi</span>
+          <span class="hero__line" data-flex>Aryaputra</span>
+        </h1>
+        <p class="hero__intro">Full-stack developer. I build web systems end to end, and I train models that read Indonesian.</p>
+        <div class="hero__actions">
+          <a class="btn btn--ink" href="#work">See the work</a>
+          <a class="btn" href="#contact">Write to me</a>
         </div>
-        <img class="hero__art" src="assets/hero-art.svg" width="424" height="497" alt="Portrait on a purple panel with an orange tab and a green ring">
       </div>
+
+      <figure class="hero__card" data-tilt>
+        <img src="assets/portrait-cutout.webp" width="620" height="740" alt="Daffa Rafi Aryaputra wearing glasses and his university jacket" fetchpriority="high">
+        <figcaption>Raden, Jakarta</figcaption>
+      </figure>
     </section>
 
-    <!-- SERVICES -->
-    <section class="strip strip--open" id="services">
-      <div class="wrap strip__text">
-      <p class="eyebrow">It must be not coincident we met here</p>
-        <h2 class="title">What can I do for you</h2>
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Tools I work with">
+      <div class="marquee__track">
+        <ul class="marquee__list">
+          <li>TypeScript</li><li>Laravel</li><li>Next.js</li><li>Go</li><li>PostgreSQL</li><li>IndoBERT</li><li>Java</li><li>Prisma</li><li>Cloudflare</li><li>Python</li>
+        </ul>
+        <ul class="marquee__list" aria-hidden="true">
+          <li>TypeScript</li><li>Laravel</li><li>Next.js</li><li>Go</li><li>PostgreSQL</li><li>IndoBERT</li><li>Java</li><li>Prisma</li><li>Cloudflare</li><li>Python</li>
+        </ul>
       </div>
-    </section>
-    <div class="trio" aria-label="Services">
-      <article class="trio__cell">
-        <span class="service-icon service-icon--purple" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
-        <h3 class="service-title">Frontend Developer</h3>
-        <p class="service-desc">I build responsive, accessible interfaces that turn ideas into smooth, engaging web experiences with modern frontend tools.</p>
-      </article>
-      <article class="trio__cell">
-        <span class="service-icon service-icon--yellow" aria-hidden="true"><i class="bi bi-server"></i></span>
-        <h3 class="service-title">Backend Developer</h3>
-        <p class="service-desc">I create reliable APIs and backend systems, connecting data, business logic, and services to keep applications running smoothly.</p>
-      </article>
-      <article class="trio__cell">
-        <span class="service-icon service-icon--green" aria-hidden="true"><i class="bi bi-cloud-arrow-up"></i></span>
-        <h3 class="service-title">DevOps</h3>
-        <p class="service-desc">I streamline delivery with automated builds, deployments, and cloud infrastructure so products ship reliably and scale with confidence.</p>
-      </article>
     </div>
 
-    <!-- ABOUT -->
-    <section class="about" id="about">
-      <div class="wrap about__layout">
-        <div class="about__art">
-          <div class="eye-box" aria-label="Illustration of eyes that follow your cursor">
-            <svg class="eye-art" viewBox="0 0 400 220" role="img" aria-labelledby="eyes-title">
-              <title id="eyes-title">Eyes following the cursor</title>
-              <ellipse cx="130" cy="105" rx="67" ry="82" fill="#fff" stroke="#191a23" stroke-width="5"/>
-              <ellipse cx="270" cy="105" rx="67" ry="82" fill="#fff" stroke="#191a23" stroke-width="5"/>
-              <path class="eye-brow eye-brow--left" d="M72 25q58-37 116 0" fill="none" stroke="#191a23" stroke-width="8" stroke-linecap="round"/>
-              <path class="eye-brow eye-brow--right" d="M212 25q58-37 116 0" fill="none" stroke="#191a23" stroke-width="8" stroke-linecap="round"/>
-              <g class="eye-pupil"><circle cx="130" cy="110" r="30" fill="#191a23"/></g>
-              <g class="eye-pupil"><circle cx="270" cy="110" r="30" fill="#191a23"/></g>
-              <ellipse class="eye-lid eye-lid--left" cx="130" cy="105" rx="67" ry="82" fill="#f3f3f3" stroke="#191a23" stroke-width="5"/>
-              <ellipse class="eye-lid eye-lid--right" cx="270" cy="105" rx="67" ry="82" fill="#f3f3f3" stroke="#191a23" stroke-width="5"/>
-            </svg>
-          </div>
-        </div>
-        <div class="about__content">
-          <p class="eyebrow">know me better</p>
-          <h2 class="title">About <span class="about__highlight">Me</span></h2>
-          <p class="about__lead">I’m a full stack developer who turns business needs into thoughtful, dependable digital products.</p>
-          <p class="about__body">I enjoy working across the stack—from shaping clear, responsive interfaces to building the APIs and delivery workflows behind them. I care about the details, keep learning, and like solving problems with a practical mindset.</p>
-          <div class="about__timeline" aria-label="Development journey by year">
-            <article class="about-milestone"><span class="about-milestone__year">2024</span><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur eos fuga assumenda inventore, architecto dolores repellendus deserunt rem sit, dolor quod exercitationem accusantium ipsa dolorum eaque sapiente quam voluptatibus corrupti!</p></article>
-            <article class="about-milestone"><span class="about-milestone__year">2023</span><p>Connecting application features with reliable data, services, and business logic.</p></article>
-            <article class="about-milestone"><span class="about-milestone__year">2022</span><p>Creating responsive interfaces with a focus on usability and clear visual hierarchy.</p></article>
-            <article class="about-milestone"><span class="about-milestone__year">2021</span><p>Learning the fundamentals and building a lasting curiosity for how the web works.</p></article>
-          </div>
-          <a class="btn about__blog" href="blog.html">Read my blog <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-        </div>
+    <!-- THESIS -->
+    <section class="thesis" id="thesis" aria-labelledby="thesis-title">
+      <div class="thesis__head">
+        <h2 class="section-title" id="thesis-title">My thesis taught a model to label its own data.</h2>
+        <p class="thesis__lede">Indonesia’s free nutritious meal policy (MBG) is discussed in far more posts than anyone can label by hand. So I labeled a few, and let IndoBERT, behind a strict filter, do the rest.</p>
       </div>
+
+      <div class="thesis__body">
+        <div class="viz" aria-hidden="true">
+          <div class="viz__frame">
+            <ul class="viz__legend">
+              <li><span class="dot dot--pos"></span>Positive</li>
+              <li><span class="dot dot--neg"></span>Negative</li>
+              <li><span class="dot dot--none"></span>Unlabeled</li>
+            </ul>
+            <svg class="viz__svg" viewBox="0 0 400 400"></svg>
+            <div class="viz__hud">
+              <span>Labeled <strong data-count>0</strong> of <span data-total>0</span></span>
+              <span>Threshold <strong data-thr>none</strong></span>
+            </div>
+          </div>
+          <p class="viz__note">An illustration of the method, not real results.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-step="seed">
+            <h3>Start with a few labels</h3>
+            <p>A small set of posts is labeled by hand as positive or negative. Everything else stays unlabeled.</p>
+          </li>
+          <li class="step" data-step="predict">
+            <h3>Let IndoBERT guess</h3>
+            <p>IndoBERT, fine-tuned on those labels, predicts the sentiment of every unlabeled post, along with how confident it is.</p>
+          </li>
+          <li class="step" data-step="round1">
+            <h3>Keep only the sure ones</h3>
+            <p>Predictions above a confidence threshold become new training labels. The rest wait for the next round.</p>
+          </li>
+          <li class="step" data-step="round2">
+            <h3>Retrain, and adjust the bar</h3>
+            <p>The model retrains on the bigger set and gets better, so the threshold adapts each round instead of staying fixed.</p>
+          </li>
+          <li class="step" data-step="explain">
+            <h3>Check why it decided</h3>
+            <p>SHAP and LIME show which words pushed each prediction, so I can see whether it reads the argument or just the noise.</p>
+          </li>
+        </ol>
+      </div>
+
+      <p class="thesis__title"><cite>Semi-Supervised Approach Using IndoBERT Fine-Tuning for Sentiment Analysis of The Free Nutritious Meal (MBG) Policy</cite>, Universitas Sebelas Maret.</p>
     </section>
 
-    <!-- FEATURED PROJECT -->
-    <section class="strip strip--center" id="projects">
-      <div class="wrap"><h2 class="title">Featured Project</h2></div>
-    </section>
-    <section class="block">
-      <div class="wrap">
-        <div class="frame">
-          <div class="prow">
-            <div class="slot" aria-hidden="true"></div>
-            <article class="cardbody">
-              <div class="tags"><span class="tag tag--green">Tasking Management</span><span class="tag tag--mint">Website</span></div>
-              <h3 class="card-title">Web Pos DigiDreams</h3>
-              <p class="body">A management system for digilization such a cafe and restaurants task. Handle all the transaction, stock, daily income and analysis report</p>
-              <a class="btn" href="#">View the Work !</a>
-            </article>
-          </div>
-          <div class="prow">
-            <article class="cardbody">
-              <div class="tags"><span class="tag tag--green">Tasking Management</span><span class="tag tag--mint">Website</span></div>
-              <h3 class="card-title">Web Pos DigiDreams</h3>
-              <p class="body">A management system for digilization such a cafe and restaurants task. Handle all the transaction, stock, daily income and analysis report</p>
-              <a class="btn" href="#">View the Work !</a>
-            </article>
-            <div class="slot" aria-hidden="true"></div>
-          </div>
-          <div class="prow">
-            <div class="slot" aria-hidden="true"></div>
-            <article class="cardbody">
-              <div class="tags"><span class="tag tag--green">Tasking Management</span><span class="tag tag--mint">Website</span></div>
-              <h3 class="card-title">Web Pos DigiDreams</h3>
-              <p class="body">A management system for digilization such a cafe and restaurants task. Handle all the transaction, stock, daily income and analysis report</p>
-              <a class="btn" href="#">View the Work !</a>
-            </article>
-          </div>
+    <!-- WORK -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__pin">
+        <div class="work__intro">
+          <h2 class="section-title" id="work-title">Things I’ve built</h2>
+          <p>From a café’s point of sale to a server running on an old laptop.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- WORK EXPERIENCE -->
-    <section class="strip strip--center" id="experience">
-      <div class="wrap"><h2 class="title">Work Experience</h2></div>
-    </section>
-    <section class="block block--stack">
-      <div class="wrap">
-        <article class="frame wcard">
-          <div class="slot" aria-hidden="true"></div>
-          <div class="cardbody">
-            <h3 class="card-title">Web Pos DigiDreams</h3>
-            <p class="body">A management system for digilization such a cafe and restaurants task. Handle all the transaction, stock, daily income and analysis report</p>
-            <div class="tags"><span class="tag tag--yellow">Typescript</span><span class="tag tag--yellow">React</span><span class="tag tag--yellow">Express</span><span class="tag tag--yellow">Node.js</span></div>
-            <a class="btn" href="#">View the Work !</a>
-          </div>
-        </article>
-        <article class="frame wcard">
-          <div class="slot" aria-hidden="true"></div>
-          <div class="cardbody">
-            <h3 class="card-title">Dawung Sambirejo Portal</h3>
-            <p class="body">Inormation portal for display the governemnt agenda, event and the other stuff. Manage all the service such a digital library, Rural Cooperative, and village staff personal public information.</p>
-            <div class="tags"><span class="tag tag--yellow">LARAVEL</span><span class="tag tag--yellow">PHP</span><span class="tag tag--yellow">Bootstrap</span></div>
-            <a class="btn" href="#">View The Work</a>
-          </div>
-        </article>
-      </div>
-    </section>
+        <div class="work__track">
+          <article class="card card--amber">
+            <p class="card__meta">Home lab, solo</p>
+            <h3 class="card__title">KarsaSpace</h3>
+            <p class="card__text">A Debian server on an old ASUS X45A laptop. It reaches the internet through Cloudflare Tunnel, so no router ports are open, and it’s where my experiments get deployed first.</p>
+            <ul class="card__tags"><li>Debian</li><li>Cloudflare Tunnel</li><li>SSH</li></ul>
+          </article>
 
-    <!-- SKILLS -->
-    <section class="strip skills-heading">
-      <div class="wrap strip__text">
-        <p class="eyebrow">Tools behind the work</p>
-        <h2 class="title">Skills I’ve learned</h2>
-      </div>
-    </section>
-    <section class="skills">
-      <div class="wrap">
-        <div class="skills__card">
-          <img class="skill" src="assets/skill-python.png" width="201" height="189" alt="Python">
-          <img class="skill" src="assets/skill-javascript.png" width="201" height="189" alt="JavaScript">
-          <img class="skill" src="assets/skill-database.png" width="200" height="189" alt="SQL / Database">
-          <img class="skill" src="assets/skill-git.png" width="200" height="189" alt="Git">
-          <img class="skill" src="assets/typescript.svg" width="201" height="189" alt="TypeScript">
-          <img class="skill" src="assets/php.svg" width="201" height="189" alt="PHP">
-          <img class="skill" src="assets/laravel.svg" width="201" height="189" alt="Laravel">
-          <img class="skill" src="assets/html.svg" width="201" height="189" alt="HTML">
-          <img class="skill" src="assets/css.svg" width="201" height="189" alt="CSS">
-          <img class="skill" src="assets/postgresql.svg" width="201" height="189" alt="PostgreSQL">
-          <img class="skill" src="assets/mongodb.svg" width="201" height="189" alt="MongoDB">
-          <img class="skill" src="assets/mysql.svg" width="201" height="189" alt="MySQL">
-          <img class="skill" src="assets/vercel.svg" width="201" height="189" alt="Vercel">
-          <img class="skill" src="assets/linux.svg" width="201" height="189" alt="Linux">
-          <img class="skill" src="assets/prisma.svg" width="201" height="189" alt="Prisma">
+          <article class="card card--navy">
+            <p class="card__meta">In progress</p>
+            <h3 class="card__title">Shadow eval harness</h3>
+            <p class="card__text">Mirrors live requests to a candidate language model without showing its answers to anyone, then scores them automatically, so a new model can be compared before it serves a single user.</p>
+            <ul class="card__tags"><li>LLM evaluation</li><li>Shadow traffic</li></ul>
+          </article>
+
+          <article class="card card--paper">
+            <p class="card__meta">Digidreams Space, 2025</p>
+            <h3 class="card__title">Café point of sale</h3>
+            <p class="card__text">An internal POS for cafés and restaurants that handles transactions, stock, daily income and reports.</p>
+            <ul class="card__tags"><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>MinIO</li></ul>
+          </article>
+
+          <article class="card card--sky">
+            <p class="card__meta">Dawung Sambirejo, 2026</p>
+            <h3 class="card__title">Village portal</h3>
+            <p class="card__text">The village’s information portal: government agenda and events, a digital library, the rural cooperative, and public information about staff.</p>
+            <ul class="card__tags"><li>Laravel</li><li>PHP</li><li>Bootstrap</li></ul>
+          </article>
+
+          <article class="card card--paper">
+            <p class="card__meta">Since June 2026</p>
+            <h3 class="card__title">Creative Agency Portal</h3>
+            <p class="card__text">A web portal for a creative agency, built in the open.</p>
+            <a class="card__link" href="https://github.com/daff0ra/Creative-Agency-Portal">View on GitHub</a>
+          </article>
+
+          <article class="card card--pink">
+            <p class="card__meta">Machine learning</p>
+            <h3 class="card__title">Reviews by Naive Bayes</h3>
+            <p class="card__text">A sentiment classifier for product reviews using Naive Bayes.</p>
+            <a class="card__link" href="https://github.com/daff0ra/naive-bayes-product-review">View on GitHub</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <hr class="rule">
+    <!-- PATH -->
+    <section class="path" id="path" aria-labelledby="path-title">
+      <div class="path__about">
+        <h2 class="section-title" id="path-title">The path so far</h2>
+        <p>I came to software by way of machine learning, and stayed for the whole stack. I studied Informatics at Universitas Sebelas Maret and graduated in four years. Right now I’m working through backend systems in Go and Java, and looking for a full-time role in Jakarta.</p>
+      </div>
+
+      <ul class="path__list">
+        <li class="row">
+          <button class="row__head" type="button" aria-expanded="false" aria-controls="row-1">
+            <span class="row__when">Sep–Dec 2025</span>
+            <span class="row__what">Full-stack developer, Digidreams Space</span>
+            <span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__body" id="row-1"><div class="row__inner">
+            <p>Built an internal point-of-sale system for cafés and restaurants with TypeScript, React and Next.js, PostgreSQL through Prisma, and MinIO for file storage.</p>
+          </div></div>
+        </li>
+        <li class="row">
+          <button class="row__head" type="button" aria-expanded="false" aria-controls="row-2">
+            <span class="row__when">Jan–Feb 2026</span>
+            <span class="row__what">Full-stack developer, Dawung Sambirejo</span>
+            <span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__body" id="row-2"><div class="row__inner">
+            <p>Built the village information portal in Laravel: agenda and events, a digital library, the rural cooperative, and public staff information.</p>
+          </div></div>
+        </li>
+        <li class="row">
+          <button class="row__head" type="button" aria-expanded="false" aria-controls="row-3">
+            <span class="row__when">Four years</span>
+            <span class="row__what">Informatics, Universitas Sebelas Maret</span>
+            <span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__body" id="row-3"><div class="row__inner">
+            <p>Concentrations in computational science and engineering, and in data, information and knowledge engineering. Several AI courses were taught entirely in English. Thesis on semi-supervised sentiment analysis with IndoBERT.</p>
+          </div></div>
+        </li>
+      </ul>
+    </section>
 
     <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="contact__box">
-          <form class="form" id="contact-form" novalidate>
-            <div class="form__radios" role="radiogroup" aria-label="Topic">
-              <label class="radio"><input type="radio" name="topic" value="hi" checked><span class="radio__dot"></span><span class="radio__label">Say Hi</span></label>
-              <label class="radio"><input type="radio" name="topic" value="quote"><span class="radio__dot"></span><span class="radio__label">Get a Quote</span></label>
-            </div>
-            <div class="form__fields">
-              <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" placeholder="Name" autocomplete="name"></div>
-              <div class="field"><label for="f-email">Email*</label><input id="f-email" name="email" type="email" placeholder="Email" autocomplete="email" required></div>
-              <div class="field"><label for="f-msg">Message*</label><textarea id="f-msg" name="message" placeholder="Message" required></textarea></div>
-            </div>
-            <button class="form__submit" type="submit">Send Message</button>
-          </form>
-          <img class="contact__art" src="assets/contact-art.svg" width="470" height="762" alt="">
-        </div>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact__title" id="contact-title">
+        <span class="contact__line" data-flex>Let’s build</span>
+        <span class="contact__line" data-flex>something.</span>
+      </h2>
+      <p class="contact__text">Hiring in Jakarta, starting a project, or curious about the thesis? My inbox is open.</p>
+      <div class="contact__actions">
+        <a class="btn btn--ink btn--big" href="mailto:daffaputra633@gmail.com">Email me</a>
+        <button class="btn btn--big" type="button" data-copy="daffaputra633@gmail.com">Copy email address</button>
+        <a class="btn btn--big" href="https://github.com/daff0ra">GitHub</a>
       </div>
+      <p class="contact__status" role="status" aria-live="polite"></p>
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <footer class="footer">
+    <p>© <span data-year>2027</span> Daffa Rafi Aryaputra</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/SplitText.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
